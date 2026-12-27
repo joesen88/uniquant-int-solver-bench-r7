@@ -4,14 +4,10 @@ This benchmark spreads heat using only whole numbers (int64_t) instead of decima
 
 Measured Results (Single CPU Core)
 
-
-Case	Float64	Round 7	vs R6	vs Float64	Drift
-1D (2M)
-	7,061.0 ms	15.75 ms	1.41x	448.4x	0
-2D (100k)
-	9,410.0 ms	12.15 ms	1.63x	774.5x	0
-
-Measured Results (Single CPU Core)In Google Tabellen exportieren
+| Benchmark Case | Float64 (Python) | Round 7 Native (`-O1`) | Speedup vs. Round 6 | Speedup vs. Float64 | Int64 Drift |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| **1D Thermal Pipe** (2M steps) | 7,061.0 ms | **15.75 ms** | **1.41x** | **448.4x** | **0 (exact)** |
+| **2D Chip Heat Grid** (100k steps) | 9,410.0 ms | **12.15 ms** | **1.63x** | **774.5x** | **0 (exact)** |
 
 What Changed in Round 7
 
