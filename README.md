@@ -4,10 +4,10 @@ This benchmark spreads heat using only whole numbers (int64_t) instead of decima
 
 Measured Results (Single CPU Core)
 
-| Benchmark Case | Float64 (Python) | Round 7 Native (`-O1`) | Speedup vs. Round 6 | Speedup vs. Float64 | Int64 Drift |
+| Benchmark Case | Float64 (Python) | Round 7 Native (`-O3`) | Speedup vs. Round6 | Speedup vs. Float64 | Int64 Drift |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| **1D Thermal Pipe** (2M steps) | 7,061.0 ms | **15.75 ms** | **1.41x** | **448.4x** | **0 (exact)** |
-| **2D Chip Heat Grid** (100k steps) | 9,410.0 ms | **12.15 ms** | **1.63x** | **774.5x** | **0 (exact)** |
+| **1D Thermal Pipe** (2M steps) | 7,061.0 ms | **15.8 ms** | **1.4x** | **448x** | **0 (exact)** |
+| **2D Chip Heat Grid** (100k steps) | 9,410.0 ms | **8.6 ms** | **2.2x** | **1068x** | **0 (exact)** |
 
 What Changed in Round 7
 
@@ -21,7 +21,7 @@ Open a terminal (Linux, macOS, or WSL/Ubuntu on Windows). Make sure git, gcc, an
 bash
 git clone https://github.com/joesen88/uniquant-int-solver-bench-r7.git
 cd uniquant-int-solver-bench-r7
-2. Compile the C kernel for your CPU:gcc -O2 -march=native -shared -fPIC kernel_r7.c -o libkernel_r7.so
+2. Compile the C kernel for your CPU:gcc -O3 -march=native -shared -fPIC kernel_r7.c -o libkernel_r7.so
 3. Run the benchmark:python3 bench.py
 4. Optional – check the math proof (requires Lean 4; no output means every proof passed):
 bash
